@@ -17,6 +17,7 @@
 1. Mở link Apps Script hiện có.
 2. Thay nội dung `Code.gs` bằng file `apps-script/Code.gs` trong thư mục này.
 3. Vào **Project Settings > Script properties**, thêm:
+   - `SPREADSHEET_ID`: ID của bảng tính hiện dùng. Lưu giá trị trong Script properties.
    - `ADMIN_TOKEN`: mã bí mật do bạn tự đặt.
 4. Chạy hàm `setupSheets` một lần để tạo/căn chỉnh các sheet dữ liệu.
 5. Deploy lại Web App:

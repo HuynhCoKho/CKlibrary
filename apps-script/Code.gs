@@ -1,4 +1,4 @@
-const SPREADSHEET_ID = '10CMcmP--MMX5QeLiEyUqO1n8ct9pAgEIXdSvD292LAc';
+const SPREADSHEET_ID = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
 const MAX_ACTIVE_LOANS = 5;
 const MAX_LOAN_DAYS = 7;
 
@@ -53,7 +53,7 @@ function doPost(e) {
 }
 
 function setupSheets() {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const ss = SpreadsheetApp.openById(requireConfiguredSpreadsheetId_());
   Object.keys(TABLES).forEach((name) => {
     const sheet = ss.getSheetByName(name) || ss.insertSheet(name);
     let headers = getHeaders(sheet);
@@ -326,7 +326,7 @@ function readRowsWithIndex(name) {
 }
 
 function getSheet(name) {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const ss = SpreadsheetApp.openById(requireConfiguredSpreadsheetId_());
   let sheet = ss.getSheetByName(name);
   if (!sheet) {
     sheet = ss.insertSheet(name);
@@ -374,4 +374,10 @@ function jsonResponse(payload, callback) {
       .setMimeType(ContentService.MimeType.JAVASCRIPT);
   }
   return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function requireConfiguredSpreadsheetId_() {
+  var id = String(SPREADSHEET_ID || '').trim();
+  if (!id) throw new Error('Chưa cấu hình SPREADSHEET_ID trong Script properties.');
+  return id;
 }
